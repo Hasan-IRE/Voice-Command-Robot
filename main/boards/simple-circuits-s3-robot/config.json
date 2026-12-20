@@ -1,0 +1,14 @@
+{
+  "type": "simple-circuits-s3-robot",
+  "target": "esp32s3",
+  "builds": [
+    {
+      "name": "simple-circuits-s3-robot",
+      "sdkconfig_append": [
+        "CONFIG_ESPTOOLPY_FLASHSIZE_4MB=y",
+        "CONFIG_PARTITION_TABLE_CUSTOM_FILENAME=\"partitions/v2/4m.csv\"",
+        "CONFIG_SPIRAM_MODE_QUAD=y"
+      ]
+    }
+  ]
+}

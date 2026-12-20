@@ -1,0 +1,70 @@
+#ifndef _BOARD_CONFIG_H_
+#define _BOARD_CONFIG_H_
+
+#include <driver/gpio.h>
+
+// Audio (I2S Duplex: INMP441 mic + MAX98357A speaker sharing BCLK and WS)
+#define AUDIO_INPUT_SAMPLE_RATE 16000
+#define AUDIO_OUTPUT_SAMPLE_RATE 16000
+#define AUDIO_I2S_GPIO_BCLK GPIO_NUM_41
+#define AUDIO_I2S_GPIO_WS GPIO_NUM_42
+#define AUDIO_I2S_GPIO_DIN GPIO_NUM_40
+#define AUDIO_I2S_GPIO_DOUT GPIO_NUM_45
+
+// Buttons
+#define BOOT_BUTTON_GPIO GPIO_NUM_0
+#define TOUCH_BUTTON_GPIO GPIO_NUM_46
+
+// Display (0.96" 128x64 I2C OLED - SSD1306; uncomment SH1106 only for 1.3" SH1106)
+#define DISPLAY_SDA_PIN GPIO_NUM_1
+#define DISPLAY_SCL_PIN GPIO_NUM_2
+#define DISPLAY_WIDTH 128
+#define DISPLAY_HEIGHT 64
+#define DISPLAY_MIRROR_X true
+#define DISPLAY_MIRROR_Y true
+// #define SH1106
+
+// Onboard WS2812 RGB LED on standard ESP32-S3-CAM (N16R8)
+#define JOLLY_RGB_GPIO GPIO_NUM_48
+
+// Motor Driver (L298N with ENA/ENB jumpers installed: IN1/IN2 = Left, IN3/IN4 = Right)
+#define ROBOT_MOTOR_LEFT_FWD_GPIO GPIO_NUM_14   // L298N IN1
+#define ROBOT_MOTOR_LEFT_REV_GPIO GPIO_NUM_21   // L298N IN2
+#define ROBOT_MOTOR_RIGHT_FWD_GPIO GPIO_NUM_47  // L298N IN3
+#define ROBOT_MOTOR_RIGHT_REV_GPIO GPIO_NUM_3   // L298N IN4
+
+// IR Sensors (keep onboard MicroSD slot empty; GPIOs 38-40 are shared with SD)
+// Currently using 1 front obstacle IR sensor on GPIO 39 (floor sensor disabled for testing).
+#define ROBOT_FRONT_SENSOR_GPIO GPIO_NUM_39
+#define ROBOT_FLOOR_SENSOR_GPIO GPIO_NUM_38
+#define ROBOT_HAS_FLOOR_SENSOR 0
+
+// Set only after verifying both sensor signals and wheel directions physically.
+#define ROBOT_SENSORS_VERIFIED 1
+#define ROBOT_FRONT_DETECTED_LEVEL 0
+#define ROBOT_FLOOR_DETECTED_LEVEL 0
+#define ROBOT_REVERSE_LEFT 0
+#define ROBOT_REVERSE_RIGHT 1
+#define ROBOT_AUTO_START 1
+#define ROBOT_IR_DIRECT_CONTROL 1
+
+// Camera (Standard ESP32-S3-WROOM-1 N16R8 CAM OV2640 DVP pinout)
+#define CAMERA_PIN_D0 GPIO_NUM_11
+#define CAMERA_PIN_D1 GPIO_NUM_9
+#define CAMERA_PIN_D2 GPIO_NUM_8
+#define CAMERA_PIN_D3 GPIO_NUM_10
+#define CAMERA_PIN_D4 GPIO_NUM_12
+#define CAMERA_PIN_D5 GPIO_NUM_18
+#define CAMERA_PIN_D6 GPIO_NUM_17
+#define CAMERA_PIN_D7 GPIO_NUM_16
+#define CAMERA_PIN_XCLK GPIO_NUM_15
+#define CAMERA_PIN_PCLK GPIO_NUM_13
+#define CAMERA_PIN_VSYNC GPIO_NUM_6
+#define CAMERA_PIN_HREF GPIO_NUM_7
+#define CAMERA_PIN_SIOC GPIO_NUM_5
+#define CAMERA_PIN_SIOD GPIO_NUM_4
+#define CAMERA_PIN_PWDN GPIO_NUM_NC
+#define CAMERA_PIN_RESET GPIO_NUM_NC
+#define XCLK_FREQ_HZ 20000000
+
+#endif  // _BOARD_CONFIG_H_
