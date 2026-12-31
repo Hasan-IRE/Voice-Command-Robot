@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI-Powered Autonomous Vision Robot | Team RoboSpark</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a class="brand" href="#top">
+        <span class="dot"></span>
+        <span>RoboSpark <strong>VisionBot</strong></span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">&#9776;</button>
+      <nav class="nav-links" id="navLinks">
+        <a href="#showcase-video">Showcase Video</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#pinout">Pinout &amp; APIs</a>
+        <a href="#roadmap">Future Dev</a>
+        <a href="#impact">Social Impact</a>
+        <a class="btn-outline" href="https://github.com/Hasan-IRE/Voice-Command-Robot" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="badge-row">
+            <span class="badge cyan">IRE &times; Robo Tech Valley Showcase</span>
+            <span class="badge subtle">ESP32-S3-CAM N16R8 &bull; ESP-IDF v6.1.1</span>
+          </div>
+          <h1>AI-Powered Autonomous<br /><span class="gradient-text">Vision Robot</span></h1>
+          <p class="tagline">SEE. UNDERSTAND. INTERACT. MOVE.</p>
+          <p class="lead">
+            An accessible embedded robotics prototype powered by the <strong>ESP32-S3-WROOM-1 N16R8 CAM</strong>—combining
+            real-time IR obstacle safety, OV3660 camera vision, a port-80 Web Dashboard, and <strong>&ldquo;Hi Meow&rdquo;</strong>
+            voice interaction built by <strong>Team RoboSpark</strong> at <strong>University of Frontier Technology, Bangladesh</strong>.
+          </p>
+          <div class="hero-actions">
+            <a class="btn-primary" href="#showcase-video">Watch Showcase Video</a>
+            <a class="btn-secondary" href="#pinout">Explore Pin Diagram &amp; Code</a>
+          </div>
+          <div class="hero-meta">
+            <div><span class="meta-k">MCU &amp; Memory</span><span class="meta-v">ESP32-S3 (16MB / 8MB PSRAM)</span></div>
+            <div><span class="meta-k">Control Loop</span><span class="meta-v">20 ms FreeRTOS IR Reflex</span></div>
+            <div><span class="meta-k">Wake Word</span><span class="meta-v">&ldquo;Hi Meow&rdquo; (MultiNet7)</span></div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <figure class="hero-card">
+            <img src="assets/hero_studio.jpg" alt="ESP32-S3-CAM Autonomous Vision Robot studio hero view" />
+            <figcaption>
+              <span>ESP32-S3-CAM Prototype (simple-circuits-s3-cam-robot)</span>
+              <span class="status-pill">ROBOT_AUTO_START = 0 (Safe Boot)</span>
+            </figcaption>
+          </figure>
+          <div class="inset-photo">
+            <img src="assets/original_robot.jpg" alt="Original physical DIY prototype photograph" />
+            <span>Actual Physical Prototype</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Showcase Video Section -->
+    <section id="showcase-video" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">01 // PROJECT DOCUMENTARY</span>
+          <h2>60-Second Project Showcase Video</h2>
+          <p>Complete walkthrough of our implemented ESP32-S3 architecture, live demonstration logic, planned Raspberry Pi 5 upgrade, and social impact.</p>
+        </div>
+        <div class="video-frame">
+          <video controls preload="metadata" poster="assets/hero_studio.jpg">
+            <source src="assets/Final_Showcase_Video.mp4" type="video/mp4" />
+            <track label="English Subtitles" kind="subtitles" srclang="en" src="assets/Subtitles.vtt" default />
+            Your browser does not support HTML5 video playback.
+          </video>
+        </div>
+      </div>
+    </section>
+
+    <!-- System Architecture & Working Flow -->
+    <section id="architecture" class="section alt-bg">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">02 // VERIFIED SYSTEM ARCHITECTURE</span>
+          <h2>How the Robot Works</h2>
+          <p>Built cleanly around dual-loop execution: fast deterministic local sensor safety paired with Wi-Fi HTTP &amp; cloud voice vision.</p>
+        </div>
+
+        <div class="flow-strip">
+          <div class="flow-step"><span>1</span><h3>Environmental Input</h3><p>Front IR (GPIO 39), OV3660 Lens, INMP441 Mic</p></div>
+          <div class="flow-arrow">&rarr;</div>
+          <div class="flow-step"><span>2</span><h3>Data Collection</h3><p>20 ms Polling, 2&times; PSRAM FB, 16 kHz I2S (&gt;&gt;14)</p></div>
+          <div class="flow-arrow">&rarr;</div>
+          <div class="flow-step"><span>3</span><h3>ESP32-S3 Processing</h3><p><code>robot_drive</code>, MultiNet7, LockedRobotCamera</p></div>
+          <div class="flow-arrow">&rarr;</div>
+          <div class="flow-step"><span>4</span><h3>Decision</h3><p>IR Halt/Go + XiaoZhi Vision <code>/api/analyze</code></p></div>
+          <div class="flow-arrow">&rarr;</div>
+          <div class="flow-step"><span>5</span><h3>Motor &amp; Output</h3><p>L298N H-Bridge + MAX98357A + OLED Eyes</p></div>
+        </div>
+
+        <div class="arch-grid">
+          <div class="arch-photo">
+            <img src="assets/hardware_3q.jpg" alt="Hardware architecture 3/4 view showing modules and wiring" />
+          </div>
+          <div class="arch-cards">
+            <div class="info-card">
+              <h3>Implemented in Current Prototype</h3>
+              <ul>
+                <li><strong>Safe Motor Control:</strong> <code>ROBOT_AUTO_START=0</code> keeps L298N motors OFF at boot until Touch (<code>GPIO 46</code>) or Web Dashboard Start; Front IR (<code>GPIO 39</code>) stops wheels immediately on obstacles.</li>
+                <li><strong>Duplex I2S Voice &amp; Wake Word:</strong> INMP441 + MAX98357A on shared BCLK (<code>41</code>) / WS (<code>42</code>) with custom <code>"Hi Meow"</code> MultiNet7 wake word (<code>threshold=12</code>).</li>
+                <li><strong>Thread-Safe Camera Portal:</strong> Mutex-wrapped <code>LockedRobotCamera</code> serves <code>/capture</code>, <code>/last.jpg</code>, <code>/api/status</code>, <code>/api/analyze</code>, <code>/api/ask_robot</code>, and <code>/api/robot</code> on port <code>80</code>.</li>
+                <li><strong>Wi-Fi Stability &amp; OLED Fallback:</strong> <code>WIFI_PS_NONE</code>, backup DNS (<code>8.8.8.8</code> / <code>1.1.1.1</code>), auto config-AP recovery, and safe <code>NoDisplay</code> fallback if OLED is absent.</li>
+              </ul>
+            </div>
+
+            <div class="info-card testing-card">
+              <div class="testing-head">
+                <h3>Verification &amp; Benchmark Status</h3>
+                <span class="pill-amber">TESTING IN PROGRESS</span>
+              </div>
+              <p class="small-note">Bench boot (<code>0x3C</code> OLED, <code>OV3660</code>) and hardware IR motor halt are verified. Formal multi-trial rates are not fabricated prior to statistical trials:</p>
+              <table class="mini-table">
+                <thead>
+                  <tr><th>Metric</th><th>Measured Value</th><th>Test Trials</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Obstacle detection success rate (%)</td><td>&mdash;</td><td>&mdash;</td></tr>
+                  <tr><td>Movement response time (ms)</td><td>&mdash; (20 ms loop)</td><td>&mdash;</td></tr>
+                  <tr><td>Voice command recognition rate (%)</td><td>&mdash;</td><td>&mdash;</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Pinout & Endpoints -->
+    <section id="pinout" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">03 // HARDWARE PINOUT &amp; WEB APIS</span>
+          <h2>Interactive System Reference</h2>
+          <p>Exact GPIO assignments from <code>config.h</code> and REST endpoints from <code>camera_web_server.h</code>.</p>
+        </div>
+
+        <div class="tabs" role="tablist">
+          <button class="tab-btn active" data-tab="tab-pins" role="tab">ESP32-S3-CAM Pin Map</button>
+          <button class="tab-btn" data-tab="tab-api" role="tab">Camera Web Dashboard APIs</button>
+          <button class="tab-btn" data-tab="tab-safety" role="tab">Wiring &amp; Hardware Notes</button>
+        </div>
+
+        <div class="tab-panel active" id="tab-pins">
+          <div class="filter-bar">
+            <input type="text" id="pinSearch" placeholder="Filter by module, GPIO, or signal (e.g., GPIO 39, I2S, L298N, OLED)..." />
+          </div>
+          <div class="table-wrap">
+            <table id="pinTable">
+              <thead>
+                <tr>
+                  <th>Subsystem</th>
+                  <th>Signal / Function</th>
+                  <th>ESP32-S3-CAM Pin</th>
+                  <th>Configuration &amp; Notes</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>OLED (0.96&quot; SSD1306)</td><td>SDA / SCL</td><td><code>GPIO 1 / GPIO 2</code></td><td>I2C0 @ 400 kHz, auto-probes <code>0x3C / 0x3D</code></td></tr>
+                <tr><td>I2S Audio (Duplex)</td><td>BCLK / SCK (Shared)</td><td><code>GPIO 41</code></td><td>Shared INMP441 SCK + MAX98357A BCLK</td></tr>
+                <tr><td>I2S Audio (Duplex)</td><td>WS / LRC (Shared)</td><td><code>GPIO 42</code></td><td>Shared INMP441 WS + MAX98357A LRC</td></tr>
+                <tr><td>I2S Audio (Mic)</td><td>DIN (INMP441 SD)</td><td><code>GPIO 40</code></td><td><code>L/R</code> tied to GND; <code>&gt;&gt; 14</code> gain scaling; SD slot empty</td></tr>
+                <tr><td>I2S Audio (Amp)</td><td>DOUT (MAX98357A DIN)</td><td><code>GPIO 45</code></td><td>16 kHz mono I2S Left slot output</td></tr>
+                <tr><td>L298N Motor Driver</td><td>IN1 / IN2 (Left Motor)</td><td><code>GPIO 14 / GPIO 21</code></td><td>Keep ENA 5V jumper cap installed</td></tr>
+                <tr><td>L298N Motor Driver</td><td>IN3 / IN4 (Right Motor)</td><td><code>GPIO 47 / GPIO 3</code></td><td>Keep ENB jumper ON; <code>ROBOT_REVERSE_RIGHT=1</code></td></tr>
+                <tr><td>IR Obstacle Sensor</td><td>Front Obstacle (Active)</td><td><code>GPIO 39</code></td><td>Active LOW, pull-up enabled; keep MicroSD slot empty</td></tr>
+                <tr><td>IR Edge Sensor</td><td>Floor / Edge (Reserved)</td><td><code>GPIO 38</code></td><td>Disabled in v1 (<code>ROBOT_HAS_FLOOR_SENSOR=0</code>)</td></tr>
+                <tr><td>Touch &amp; Buttons</td><td>TTP223 Touch / BOOT</td><td><code>GPIO 46 / GPIO 0</code></td><td>Touch: start/stop roaming, double-tap: OLED page</td></tr>
+                <tr><td>RGB Status LED</td><td>Onboard WS2812</td><td><code>GPIO 48</code></td><td>Controlled via <code>self.rgb.*</code> MCP tools</td></tr>
+                <tr><td>OV3660 Camera</td><td>D0&ndash;D7, XCLK, PCLK, VSYNC, HREF, SIOC, SIOD</td><td><code>11,9,8,10,12,18,17,16, 15,13,6,7,5,4</code></td><td>Onboard DVP on dedicated <code>sccb_i2c_port=1</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="tab-panel" id="tab-api">
+          <div class="api-grid">
+            <div class="api-card"><span class="method get">GET</span><code>/</code><p>Serves the mobile-friendly Camera Vision &amp; Robot Control Dashboard.</p></div>
+            <div class="api-card"><span class="method get">GET</span><code>/capture</code><p>Captures a live OV3660 frame under mutex lock and returns <code>image/jpeg</code>.</p></div>
+            <div class="api-card"><span class="method get">GET</span><code>/last.jpg</code><p>Returns the latest cached JPEG frame so UI preview and analysis avoid double capture.</p></div>
+            <div class="api-card"><span class="method get">GET</span><code>/api/status</code><p>Returns Wi-Fi SSID/IP/RSSI, <code>front_gpio</code>, <code>obstacle</code>, <code>roaming</code>, <code>free_sram</code>, and <code>state_name</code>.</p></div>
+            <div class="api-card"><span class="method post">POST</span><code>/api/analyze</code><p>Runs thread-safe capture + XiaoZhi Vision explanation (with optional browser Gemini fallback).</p></div>
+            <div class="api-card"><span class="method post">POST</span><code>/api/ask_robot</code><p>Sanitizes prompt and invokes <code>WakeWordInvoke()</code> when idle/notifying for spoken AI response.</p></div>
+            <div class="api-card"><span class="method post">POST</span><code>/api/robot</code><p>Accepts <code>{"cmd":"start"|"stop"|"toggle"}</code> to control L298N movement state.</p></div>
+          </div>
+        </div>
+
+        <div class="tab-panel" id="tab-safety">
+          <div class="safety-grid">
+            <div class="info-card">
+              <h3>Critical Hardware &amp; Power Rules</h3>
+              <ul>
+                <li><strong>Keep MicroSD Slot Empty:</strong> <code>GPIO 38, 39, 40</code> share pins with the onboard SD card slot; inserting an SD card blocks the microphone and IR sensor.</li>
+                <li><strong>Separate Motor Supply + Common GND:</strong> Power L298N <code>12V/VCC</code> from the external battery pack and tie Battery <code>-</code>, L298N <code>GND</code>, and ESP32-S3 <code>GND</code> together. Never power motors from the <code>3.3V</code> pin.</li>
+                <li><strong>USB &amp; Console UART Stay Free:</strong> Native USB (<code>GPIO 19, 20</code>) and UART0 (<code>GPIO 43, 44</code>) remain unassigned for reliable flashing and <code>COM7</code> debugging.</li>
+                <li><strong>Current Sensor Scope:</strong> Ultrasonic ranging is <em>not</em> fitted on this v1 prototype and is reserved for the future expansion phase.</li>
+              </ul>
+            </div>
+            <figure class="demo-fig">
+              <img src="assets/indoor_demo.jpg" alt="Indoor prototype obstacle and vision demonstration" />
+              <figcaption>Indoor test layout: front IR obstacle halt + OV3660 camera target identification.</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Future Development -->
+    <section id="roadmap" class="section alt-bg">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow amber">04 // FUTURE DEVELOPMENT ROADMAP</span>
+          <h2>Planned Upgrade: Raspberry Pi 5 AI Co-Processor</h2>
+          <p><strong>Important Transparency Note:</strong> Raspberry Pi 5 is <em>not</em> integrated into the current ESP32-S3 prototype; it represents our planned next-generation compute architecture.</p>
+        </div>
+        <div class="roadmap-grid">
+          <figure class="future-visual">
+            <img src="assets/future_pi5.jpg" alt="Future conceptual upgrade pairing ESP32-S3 prototype with Raspberry Pi 5" />
+            <figcaption>Conceptual Hybrid Architecture: ESP32-S3 Low-Level Reflex + Raspberry Pi 5 Edge AI</figcaption>
+          </figure>
+          <div class="roadmap-cards">
+            <div class="road-card">
+              <h3>YOLO-Based Object Detection</h3>
+              <p>Continuous local multi-class bounding-box inference and proximity estimation without cloud latency.</p>
+            </div>
+            <div class="road-card">
+              <h3>Intelligent Person Following</h3>
+              <p>Dynamic target tracking combined with ultrasonic / ToF multi-zone distance safety.</p>
+            </div>
+            <div class="road-card">
+              <h3>Persistent Object Database</h3>
+              <p>Teach custom objects with feature embeddings and programmable robot reactions via SQLite / vector memory.</p>
+            </div>
+            <div class="road-card">
+              <h3>Autonomous Path Navigation</h3>
+              <p>Left / Center / Right corridor scoring to steer around cars, people, and indoor furniture automatically.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Social & Educational Impact -->
+    <section id="impact" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow emerald">05 // SOCIAL &amp; EDUCATIONAL IMPACT</span>
+          <h2>Accessible Intelligence for Real-World Impact</h2>
+          <p>Designed to lower barriers in robotics education, assistive prototypes, and inclusive community technology.</p>
+        </div>
+        <div class="impact-grid">
+          <article class="impact-card">
+            <h3>Affordable STEM Learning</h3>
+            <p>A low-cost ESP32-S3-CAM platform gives students hands-on experience with embedded RTOS, computer vision, and conversational AI.</p>
+          </article>
+          <article class="impact-card">
+            <h3>Assistive Living Potential</h3>
+            <p>Combining voice activation (<code>"Hi Meow"</code>) with immediate IR obstacle safety builds a practical foundation for mobility and indoor helper bots.</p>
+          </article>
+          <article class="impact-card">
+            <h3>Inclusive Bilingual AI</h3>
+            <p>The camera web dashboard supports both English and Bangla object-analysis queries so non-specialist users can interact naturally.</p>
+          </article>
+          <article class="impact-card">
+            <h3>Sustainable Modular Design</h3>
+            <p>Clean HTTP APIs and reusable L298N chassis hardware allow seamless expansion to Edge AI co-processors without rebuilding from scratch.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>AI-Powered Autonomous Vision Robot</strong>
+        <p>Team RoboSpark &bull; University of Frontier Technology, Bangladesh</p>
+      </div>
+      <div class="footer-right">
+        <span>IRE &times; Robo Tech Valley Project Showcase</span>
+        <a href="https://github.com/Hasan-IRE/Voice-Command-Robot" target="_blank" rel="noopener">github.com/Hasan-IRE/Voice-Command-Robot</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
